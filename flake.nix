@@ -1,29 +1,21 @@
 {
-  description = "atlas621 dev shell";
+  description = "atlas621, a t-SNE map of e621's tags";
 
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
+  inputs.ci.url = "github:tetra-fox/ci";
 
-  outputs = {
-    nixpkgs,
-    flake-utils,
-    ...
-  }:
-    flake-utils.lib.eachDefaultSystem (system: let
-      pkgs = import nixpkgs {inherit system;};
-    in {
-      devShells.default = pkgs.mkShell {
+  outputs = {ci, ...}: {
+    devShells = ci.lib.eachSystem ci.lib.systems (pkgs: {
+      default = pkgs.mkShell {
         packages = with pkgs; [
+          (ci.lib.toolchain pkgs ./rust-toolchain.toml)
           nodejs_24
           pnpm
-          cargo
-          rustc
-          clippy
-          rustfmt
-          rust-analyzer
+          just
+          git
         ];
       };
     });
+
+    formatter = ci.formatter;
+  };
 }
