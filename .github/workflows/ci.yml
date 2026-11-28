@@ -5,44 +5,17 @@ on:
     branches: [main]
   pull_request:
 
+# deploy.yml reads the dataset artifact a rebuild left
 permissions:
   contents: read
   actions: read
 
 jobs:
-  web:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm check
-      - run: pnpm test
-
-  pipeline:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy, rustfmt
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: pipeline
-      - run: cargo fmt --all --check --manifest-path pipeline/Cargo.toml
-      - run: cargo clippy --manifest-path pipeline/Cargo.toml --all-targets -- -D warnings
-      - run: cargo test --release --manifest-path pipeline/Cargo.toml
-      # the rust types are the source of truth for the emitted json; the test run regenerates
-      # the typescript from them, so a diff here means someone changed one side only
-      - run: git diff --exit-code src/lib/data/generated.ts
+  ci:
+    uses: tetra-fox/ci/.github/workflows/check.yml@main
 
   deploy:
-    needs: [web, pipeline]
+    needs: ci
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/deploy.yml
     secrets: inherit
