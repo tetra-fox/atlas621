@@ -13,6 +13,9 @@ permissions:
 jobs:
   ci:
     uses: tetra-fox/ci/.github/workflows/check.yml@main
+    with:
+      cargo-workspaces: pipeline -> target
+      pnpm: true
 
   deploy:
     needs: ci
