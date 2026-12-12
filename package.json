@@ -22,32 +22,32 @@
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.11",
     "@sveltejs/kit": "2.70.4",
-    "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/vite": "4.3.5",
     "@types/d3-zoom": "^3.0.9",
     "@types/node": "^26.6.11",
     "@typescript/native": "npm:typescript@7.0.2",
-    "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0",
-    "oxlint-tailwindcss": "^1.17.2",
-    "svelte": "5.60.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tailwindcss": "^1.17.3",
+    "svelte": "5.60.2",
     "svelte-check": "4.7.9",
     "tailwindcss": "4.3.5",
     "tslib": "2.9.1",
     "typescript": "6.0.3",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "^5.1.2",
-    "wrangler": "4.170.0"
+    "wrangler": "4.172.1"
   },
   "type": "module",
   "dependencies": {
     "@cosmos.gl/graph": "3.4.2",
-    "@fontsource-variable/source-code-pro": "^5.3.1",
-    "@fontsource/dejavu-sans": "^5.3.0",
+    "@fontsource-variable/source-code-pro": "^5.3.2",
+    "@fontsource/dejavu-sans": "^5.3.1",
     "@leeoniya/ufuzzy": "^1.0.19",
-    "@lucide/svelte": "^1.86.0",
+    "@lucide/svelte": "^1.89.0",
     "@number-flow/svelte": "^0.4.2",
     "apache-arrow": "^21.2.0",
-    "bits-ui": "^2.22.0"
+    "bits-ui": "^2.24.0"
   }
 }
