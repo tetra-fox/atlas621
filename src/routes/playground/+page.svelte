@@ -219,8 +219,9 @@
     <p class="flex flex-wrap items-center gap-1 text-xs">
       {#each slot.resolved.terms as term, k (term.source)}
         {#if k > 0 || term.sign < 0}
-          <span class="w-4 text-center font-mono text-base text-muted"
-            >{term.sign > 0 ? "+" : "−"}</span>
+          <span class="w-4 text-center font-mono text-base text-muted">
+            {term.sign > 0 ? "+" : "−"}
+          </span>
         {/if}
         {#if term.tags.length > 1}<span class="text-muted">(</span>{/if}
         {#each term.tags as tag, j (tag.node)}
@@ -233,8 +234,9 @@
             ]}
             style:--tag={categoryCss(tag.category)}
             style:--tag-alt={categoryHoverCss(tag.category)}
-            title={tag.alias ? `${tag.name} is an alias of ${tag.alias}` : undefined}
-            ><span class="text-(--tag) hover:text-(--tag-alt)">{tag.alias ?? tag.name}</span></a>
+            title={tag.alias ? `${tag.name} is an alias of ${tag.alias}` : undefined}>
+            <span class="text-(--tag) hover:text-(--tag-alt)">{tag.alias ?? tag.name}</span>
+          </a>
         {/each}
         {#if term.tags.length > 1}<span class="text-muted">)</span>{/if}
       {/each}
@@ -258,8 +260,9 @@
             href="https://e621.net/help/cheatsheet"
             target="_blank"
             rel="noopener"
-            class="text-link hover:text-link-hover"
-            >cheatsheet <ExternalLink class="inline size-3" aria-hidden="true" /></a>
+            class="text-link hover:text-link-hover">
+            cheatsheet <ExternalLink class="inline size-3" aria-hidden="true" />
+          </a>
         </p>
       </header>
 
@@ -273,7 +276,9 @@
                 mode === m.id && "bg-field font-bold text-field-ink hover:bg-field active:bg-field"
               ]}
               aria-pressed={mode === m.id}
-              onclick={() => (mode = m.id)}>{m.label}</button>
+              onclick={() => (mode = m.id)}>
+              {m.label}
+            </button>
           </li>
         {/each}
       </menu>
@@ -314,7 +319,9 @@
           disabled={!data}
           onclick={random}
           aria-label="random"
-          title="random"><Dices class="size-4" /></button>
+          title="random">
+          <Dices class="size-4" />
+        </button>
       </div>
 
       {#if failed}

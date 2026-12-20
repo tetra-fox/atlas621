@@ -268,12 +268,14 @@
         ></span>
         <RadioGroup.Item
           value="category"
-          class="relative z-10 flex-1 rounded-sm py-1 transition-colors not-data-[state=checked]:hover:text-link-hover data-[state=checked]:text-black"
-          >category</RadioGroup.Item>
+          class="relative z-10 flex-1 rounded-sm py-1 transition-colors not-data-[state=checked]:hover:text-link-hover data-[state=checked]:text-black">
+          category
+        </RadioGroup.Item>
         <RadioGroup.Item
           value="birth"
-          class="relative z-10 flex-1 rounded-sm py-1 transition-colors not-data-[state=checked]:hover:text-link-hover data-[state=checked]:text-black"
-          >birth year</RadioGroup.Item>
+          class="relative z-10 flex-1 rounded-sm py-1 transition-colors not-data-[state=checked]:hover:text-link-hover data-[state=checked]:text-black">
+          birth year
+        </RadioGroup.Item>
       </RadioGroup.Root>
     </div>
   </section>

@@ -472,8 +472,12 @@
               {fps} fps · {glRenderer()}
               {#if lastHitch}<br /><span class="text-accent">{lastHitch}</span>{/if}
             </span>
-            <button type="button" class="btn px-1.5 py-0.5" onclick={() => (benchOpen = !benchOpen)}
-              >bench</button>
+            <button
+              type="button"
+              class="btn px-1.5 py-0.5"
+              onclick={() => (benchOpen = !benchOpen)}>
+              bench
+            </button>
           </span>
         </div>
         {#if benchOpen}
@@ -487,28 +491,35 @@
                   type="button"
                   class="btn px-1.5 py-0.5"
                   disabled={bench?.running}
-                  onclick={() => startBench(mode)}>{mode}</button>
+                  onclick={() => startBench(mode)}>
+                  {mode}
+                </button>
               {/each}
               {#if bench?.running}
-                <button type="button" class="btn px-1.5 py-0.5" onclick={() => benchStop?.abort()}
-                  >stop</button>
+                <button type="button" class="btn px-1.5 py-0.5" onclick={() => benchStop?.abort()}>
+                  stop
+                </button>
               {/if}
               <span class="mr-auto"></span>
               {#if copied}<span>copied {copied}</span>{/if}
               {#if bench}
-                <button type="button" class="btn px-1.5 py-0.5" onclick={() => copy("log", log)}
-                  >copy log</button>
+                <button type="button" class="btn px-1.5 py-0.5" onclick={() => copy("log", log)}>
+                  copy log
+                </button>
               {/if}
               {#if bench?.json}
                 {@const json = bench.json}
-                <button type="button" class="btn px-1.5 py-0.5" onclick={() => copy("json", json)}
-                  >copy json</button>
+                <button type="button" class="btn px-1.5 py-0.5" onclick={() => copy("json", json)}>
+                  copy json
+                </button>
               {/if}
               <button
                 type="button"
                 class="btn px-1.5 py-0.5"
                 onclick={() => (benchOpen = false)}
-                aria-label="close"><X class="size-3" /></button>
+                aria-label="close">
+                <X class="size-3" />
+              </button>
             </div>
             <pre
               class="min-h-0 flex-1 overflow-auto rounded-xs bg-ground p-2 font-mono text-ink/90 select-text"

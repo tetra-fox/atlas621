@@ -53,19 +53,25 @@
                 type="button"
                 class="px-1 py-0.5 text-muted hover:text-ink"
                 onclick={() => onadd(name, 1)}
-                aria-label="add {name}"><Plus class="size-3" /></button>
+                aria-label="add {name}">
+                <Plus class="size-3" />
+              </button>
               <button
                 type="button"
                 class="border-r border-section-light px-1 py-0.5 text-muted hover:text-ink"
                 onclick={() => onadd(name, -1)}
-                aria-label="subtract {name}"><Minus class="size-3" /></button>
+                aria-label="subtract {name}">
+                <Minus class="size-3" />
+              </button>
             {/if}
             <a
               href={tagPath(name)}
-              class="min-w-0 flex-1 truncate px-1.5 py-0.5 text-(--tag) hover:text-(--tag-alt)"
-              >{name}</a>
-            <span class="shrink-0 px-1.5 text-muted tabular-nums"
-              >{formatCount(core.postCounts[hit.node])} · {pct(hit.score)}</span>
+              class="min-w-0 flex-1 truncate px-1.5 py-0.5 text-(--tag) hover:text-(--tag-alt)">
+              {name}
+            </a>
+            <span class="shrink-0 px-1.5 text-muted tabular-nums">
+              {formatCount(core.postCounts[hit.node])} · {pct(hit.score)}
+            </span>
           </li>
         {/each}
       </ol>

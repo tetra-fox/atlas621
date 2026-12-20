@@ -128,7 +128,9 @@
       target="_blank"
       rel="noopener"
       class="px-1.5 py-0.5"
-      title="wiki">?</a>
+      title="wiki">
+      ?
+    </a>
     <button
       type="button"
       class="min-w-0 flex-1 truncate border-l border-section-light px-1.5 py-0.5 text-left text-(--tag) hover:text-(--tag-alt)"
@@ -149,7 +151,9 @@
     ]}
     style:--tag={k === null ? undefined : categoryCss(k)}
     style:--tag-alt={k === null ? undefined : categoryHoverCss(k)}
-    onclick={() => jump(tag)}>{tag}</button>
+    onclick={() => jump(tag)}>
+    {tag}
+  </button>
 {/snippet}
 
 <aside
@@ -164,7 +168,9 @@
           style:--tag={categoryCss(k)}
           style:--tag-alt={categoryHoverCss(k)}
           title={names.at(crumb)}
-          onclick={() => onnavigate(crumb)}>{names.at(crumb)}</button>
+          onclick={() => onnavigate(crumb)}>
+          {names.at(crumb)}
+        </button>
         <span class="text-muted">›</span>
       {/each}
       <span class="max-w-40 truncate text-muted" aria-current="page" title={name}>{name}</span>
@@ -188,19 +194,25 @@
       type="button"
       class="btn px-1.5 py-0.5"
       onclick={() => (ui.selected = null)}
-      aria-label="close"><X class="size-3.5" /></button>
+      aria-label="close">
+      <X class="size-3.5" />
+    </button>
   </header>
 
   <p class="flex gap-1 text-xs">
-    <a href={e621Search} target="_blank" rel="noopener" class="btn"
-      >posts on e621 <ExternalLink class="size-3" aria-hidden="true" /></a>
-    <a href={wikiUrl(name)} target="_blank" rel="noopener" class="btn"
-      >wiki <ExternalLink class="size-3" aria-hidden="true" /></a>
+    <a href={e621Search} target="_blank" rel="noopener" class="btn">
+      posts on e621 <ExternalLink class="size-3" aria-hidden="true" />
+    </a>
+    <a href={wikiUrl(name)} target="_blank" rel="noopener" class="btn">
+      wiki <ExternalLink class="size-3" aria-hidden="true" />
+    </a>
     <button
       type="button"
       class={["btn", pathPicking && "bg-field-focus"]}
       aria-pressed={pathPicking}
-      onclick={togglePath}>path to</button>
+      onclick={togglePath}>
+      path to
+    </button>
   </p>
   {#if pathPicking}
     <SearchBox bind:this={pathBox} {core} {names} onpick={pathTo} />
@@ -217,7 +229,9 @@
         <button
           type="button"
           class="text-xs font-normal text-muted hover:text-link-hover"
-          onclick={() => (ui.path = null)}>clear</button>
+          onclick={() => (ui.path = null)}>
+          clear
+        </button>
       </h3>
       <ul class="flex flex-col gap-1 text-xs">
         {#each ui.path.nodes as n, k (n)}
@@ -283,8 +297,9 @@
                 <button
                   type="button"
                   class="ml-1 text-muted hover:text-link-hover"
-                  onclick={() => (impliedAll = !impliedAll)}
-                  >{impliedAll ? "fewer" : `and ${t.children.length - 30} more`}</button>
+                  onclick={() => (impliedAll = !impliedAll)}>
+                  {impliedAll ? "fewer" : `and ${t.children.length - 30} more`}
+                </button>
               {/if}
             </p>
           {/if}
@@ -303,8 +318,12 @@
         <Collapsible.Root bind:open={historyOpen} class="text-xs">
           <Collapsible.Trigger class="font-bold hover:text-link-hover">
             <span
-              class={["inline-block align-[-2px] transition-transform", historyOpen && "rotate-90"]}
-              ><ChevronRight class="size-3.5" /></span>
+              class={[
+                "inline-block align-[-2px] transition-transform",
+                historyOpen && "rotate-90"
+              ]}>
+              <ChevronRight class="size-3.5" />
+            </span>
             history ({t.history.length})
           </Collapsible.Trigger>
           <Collapsible.Content>
@@ -314,9 +333,9 @@
                   <span class="text-muted tabular-nums">{ev.date}</span>
                   <span>{ev.kind}</span>
                   <span class="truncate">{@render tagLink(ev.other)}</span>
-                  {#if ev.approx}<span class="text-muted" title="date comes from a bulk migration"
-                      >~</span
-                    >{/if}
+                  {#if ev.approx}<span class="text-muted" title="date comes from a bulk migration">
+                      ~
+                    </span>{/if}
                 </li>
               {/each}
             </ul>

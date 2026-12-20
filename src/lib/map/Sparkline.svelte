@@ -41,7 +41,8 @@
           stroke-dasharray="2 2" />
       {/each}
     {/if}
-    <text x={x(peak)} y="-3" text-anchor="middle" class="fill-muted text-[8px]"
-      >{years[peak]}: {max}</text>
+    <text x={x(peak)} y="-3" text-anchor="middle" class="fill-muted text-[8px]">
+      {years[peak]}: {max}
+    </text>
   </svg>
 </div>

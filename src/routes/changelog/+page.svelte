@@ -79,14 +79,18 @@
         class="btn px-1 py-0.5"
         onclick={() => goTo(current - 1)}
         disabled={current === 0}
-        aria-label="previous page"><ChevronLeft class="size-3.5" /></button>
+        aria-label="previous page">
+        <ChevronLeft class="size-3.5" />
+      </button>
       <span class="tabular-nums">page {current + 1} of {pageCount}</span>
       <button
         type="button"
         class="btn px-1 py-0.5"
         onclick={() => goTo(current + 1)}
         disabled={current >= pageCount - 1}
-        aria-label="next page"><ChevronRight class="size-3.5" /></button>
+        aria-label="next page">
+        <ChevronRight class="size-3.5" />
+      </button>
     </span>
   </div>
 {/snippet}
@@ -156,7 +160,9 @@
                     target="_blank"
                     rel="noopener"
                     class="text-ink hover:text-link-hover"
-                    title="the request on e621">{bur.title || `request #${bur.id}`}</a>
+                    title="the request on e621">
+                    {bur.title || `request #${bur.id}`}
+                  </a>
                 </h2>
                 <span class="shrink-0 font-mono text-xs text-muted">{bur.date}</span>
               </div>
@@ -178,8 +184,9 @@
                     <button
                       type="button"
                       class="text-muted hover:text-link-hover"
-                      onclick={() => (all ? expanded.delete(bur.id) : expanded.add(bur.id))}
-                      >{all ? "fewer" : `and ${bur.ops.length - 40} more`}</button>
+                      onclick={() => (all ? expanded.delete(bur.id) : expanded.add(bur.id))}>
+                      {all ? "fewer" : `and ${bur.ops.length - 40} more`}
+                    </button>
                   </li>
                 {/if}
               </ul>
