@@ -29,7 +29,7 @@
     "@typescript/native": "npm:typescript@7.0.2",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
-    "oxlint-tailwindcss": "^1.17.3",
+    "oxlint-tailwindcss": "^1.17.4",
     "svelte": "5.61.1",
     "svelte-check": "4.8.1",
     "tailwindcss": "4.3.5",
@@ -37,7 +37,7 @@
     "typescript": "6.0.3",
     "vite": "8.4.4",
     "vitest": "^5.1.2",
-    "wrangler": "4.174.0"
+    "wrangler": "4.175.0"
   },
   "type": "module",
   "dependencies": {
