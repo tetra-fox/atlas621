@@ -264,8 +264,7 @@
         <span
           data-thumb="true"
           data-state={ui.colorMode}
-          class="absolute inset-y-0 left-0 w-1/2 rounded-sm bg-accent transition-[left] data-[state=birth]:left-1/2"
-        ></span>
+          class="absolute inset-y-0 left-0 w-1/2 rounded-sm bg-accent transition-[left] data-[state=birth]:left-1/2"></span>
         <RadioGroup.Item
           value="category"
           class="relative z-10 flex-1 rounded-sm py-1 transition-colors not-data-[state=checked]:hover:text-link-hover data-[state=checked]:text-black">

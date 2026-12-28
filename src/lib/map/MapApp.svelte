@@ -128,6 +128,9 @@
   let data = $state.raw<Dataset | null>(null);
   const core = $derived(data?.core ?? null);
   const names = $derived(data?.names ?? null);
+  const title = $derived(
+    ui.selected !== null && names ? `${names.at(ui.selected)} · atlas621` : "atlas621"
+  );
   let years = $state.raw<Years | null>(null);
   let labelZooms = $state.raw<LabelZooms | null>(null);
   let error = $state<string | null>(null);
@@ -396,8 +399,7 @@
 </script>
 
 <svelte:head>
-  <title
-    >{ui.selected !== null && names ? `${names.at(ui.selected)} · atlas621` : "atlas621"}</title>
+  <title>{title}</title>
 </svelte:head>
 
 <svelte:window {onkeydown} />
@@ -410,7 +412,8 @@
           e621 tags as of {core.manifest.export_date} ·
           <NumberFlow value={ready ? core.manifest.nodes : 0} /> tags ·
           <NumberFlow value={ready ? drawnLinks : 0} />/<NumberFlow
-            value={ready ? core.manifest.edges : 0} /> edges
+            value={ready ? core.manifest.edges : 0} />
+          edges
         </NumberFlowGroup>
       </span>
     {/if}
@@ -523,7 +526,8 @@
             </div>
             <pre
               class="min-h-0 flex-1 overflow-auto rounded-xs bg-ground p-2 font-mono text-ink/90 select-text"
-              {@attach followTail}>{log}</pre>
+              {@attach followTail}
+              >{log}</pre>
           </div>
         {/if}
       {/if}
@@ -549,8 +553,9 @@
         class="hex-strip absolute inset-0 flex flex-col items-center justify-center gap-2 bg-page text-muted select-none">
         <span>loading the map</span>
         <span class="h-1 w-96 overflow-hidden rounded-xs bg-ground inset-shadow-track">
-          <span class="block h-full bg-accent transition-[width]" style:width="{100 * barFraction}%"
-          ></span>
+          <span
+            class="block h-full bg-accent transition-[width]"
+            style:width="{100 * barFraction}%"></span>
         </span>
         <p class="h-8 w-96 text-center font-mono text-xs tabular-nums">{status}</p>
         <span class="font-mono text-xs tabular-nums">

@@ -629,7 +629,8 @@
 <div class="absolute inset-0">
   <div bind:this={hexLayer} class="hex-strip pointer-events-none absolute inset-0"></div>
   <div class="absolute inset-0" {@attach setup}></div>
-  <canvas bind:this={territoryCanvas} class="pointer-events-none absolute inset-0 h-full w-full"
-  ></canvas>
+  <canvas
+    bind:this={territoryCanvas}
+    class="pointer-events-none absolute inset-0 h-full w-full"></canvas>
   <canvas bind:this={overlay} class="pointer-events-none absolute inset-0 h-full w-full"></canvas>
 </div>

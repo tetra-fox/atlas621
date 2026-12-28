@@ -186,7 +186,8 @@
         <NumberFlow
           value={count.value}
           format={{ minimumFractionDigits: count.fraction, maximumFractionDigits: count.fraction }}
-          suffix={count.suffix} /> posts
+          suffix={count.suffix} />
+        posts
         {#if firstYear}· since {firstYear[node]}{/if}
       </p>
     </div>
@@ -290,9 +291,9 @@
           {#if t.children?.length}
             <p class="mt-1">
               <span class="text-muted">implied by ({t.children.length})</span>
-              {#each impliedAll ? t.children : t.children.slice(0, 30) as tag (tag)}{@render tagLink(
-                  tag
-                )}{/each}
+              {#each impliedAll ? t.children : t.children.slice(0, 30) as tag (tag)}
+                {@render tagLink(tag)}
+              {/each}
               {#if t.children.length > 30}
                 <button
                   type="button"
@@ -333,9 +334,9 @@
                   <span class="text-muted tabular-nums">{ev.date}</span>
                   <span>{ev.kind}</span>
                   <span class="truncate">{@render tagLink(ev.other)}</span>
-                  {#if ev.approx}<span class="text-muted" title="date comes from a bulk migration">
-                      ~
-                    </span>{/if}
+                  {#if ev.approx}
+                    <span class="text-muted" title="date comes from a bulk migration">~</span>
+                  {/if}
                 </li>
               {/each}
             </ul>

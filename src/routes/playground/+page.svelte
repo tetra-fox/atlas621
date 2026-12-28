@@ -286,9 +286,9 @@
       <p class="mb-1.5 text-xs text-muted">
         {#if mode === "with"}
           like an e621 search, but instead of posts you get tags: the ones a post matching your
-          search would most likely also carry, with a % for how well each fits. <code>-tag</code>
-          pushes away from a tag instead of just hiding it, <code>~a ~b</code> means either,
-          <code>skunk*</code> is every tag that matches.
+          search would most likely also carry, with a % for how well each fits.
+          <code>-tag</code> pushes away from a tag instead of just hiding it,
+          <code>~a ~b</code> means either, <code>skunk*</code> is every tag that matches.
         {:else if mode === "differ"}
           what sets the first apart from the second and the second from the first, plus how alike
           the two are overall. each side takes the same search syntax.
