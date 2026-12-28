@@ -8,7 +8,7 @@
       default = pkgs.mkShell {
         packages = with pkgs; [
           (ci.lib.toolchain pkgs ./rust-toolchain.toml)
-          nodejs_24
+          nodejs_26
           pnpm
           just
           git
