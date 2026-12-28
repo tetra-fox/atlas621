@@ -144,8 +144,8 @@
   set: (v: number[]) => void,
   readout: boolean
 )}
-  {@const values = get()}
-  {@const close = values[1] - values[0] < 4}
+  {const values = $derived(get())}
+  {const close = $derived(values[1] - values[0] < 4)}
   <Slider.Root
     type="multiple"
     bind:value={get, set}

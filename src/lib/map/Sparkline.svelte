@@ -25,8 +25,8 @@
     aria-label="posts per year">
     <polyline {points} fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent" />
     {#if highlight !== null && years.includes(highlight[0]) && years.includes(highlight[1])}
-      {@const from = years.indexOf(highlight[0])}
-      {@const to = years.indexOf(highlight[1])}
+      {const from = $derived(years.indexOf(highlight[0]))}
+      {const to = $derived(years.indexOf(highlight[1]))}
       {#if to > from}
         <rect x={x(from)} width={x(to) - x(from)} y="0" height={h} class="fill-muted/20" />
       {/if}

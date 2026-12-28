@@ -151,7 +151,7 @@
         {@render pager()}
         <ol bind:this={list} class="my-2 scroll-mt-2 space-y-3">
           {#each shown as bur (bur.id)}
-            {@const all = expanded.has(bur.id)}
+            {const all = $derived(expanded.has(bur.id))}
             <li class="rounded-sm bg-section p-2">
               <div class="flex items-baseline justify-between gap-2">
                 <h2 class="font-bold">

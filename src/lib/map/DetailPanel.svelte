@@ -121,7 +121,7 @@
 </script>
 
 {#snippet neighborChip(other: number, note: string)}
-  {@const k = core.categories[other]}
+  {const k = $derived(core.categories[other])}
   <li class="tag-chip" style:--tag={categoryCss(k)} style:--tag-alt={categoryHoverCss(k)}>
     <a
       href={wikiUrl(names.at(other))}
@@ -142,7 +142,7 @@
 {/snippet}
 
 {#snippet tagLink(tag: string)}
-  {@const k = categoryOf(tag)}
+  {const k = $derived(categoryOf(tag))}
   <button
     type="button"
     class={[
@@ -161,7 +161,7 @@
   {#if ui.trail.length}
     <nav aria-label="trail" class="flex flex-wrap items-center gap-x-1 text-xs">
       {#each ui.trail as crumb (crumb)}
-        {@const k = core.categories[crumb]}
+        {const k = $derived(core.categories[crumb])}
         <button
           type="button"
           class="max-w-40 truncate text-(--tag) hover:text-(--tag-alt)"
@@ -253,11 +253,11 @@
   {:else if text.failed}
     <p class="text-xs text-muted">no details available</p>
   {:else}
-    {@const t = text.t}
+    {const t = $derived(text.t)}
     <div class={["flex flex-col gap-3 transition-opacity", stale && "opacity-60"]}>
       {#if split}
-        {@const total = split[0] + split[1] + split[2] || 1}
-        {@const pct = split.map((v) => Math.round((v / total) * 100))}
+        {const total = $derived(split[0] + split[1] + split[2] || 1)}
+        {const pct = $derived(split.map((v) => Math.round((v / total) * 100)))}
         <section>
           <div
             class="flex h-1.5 overflow-hidden rounded-xs bg-section"

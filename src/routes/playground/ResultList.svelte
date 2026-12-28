@@ -42,8 +42,8 @@
       <h4 class="mb-0.5 text-xs text-muted">{communities.regions[group.region]?.name}</h4>
       <ol class="flex flex-col gap-1 text-xs">
         {#each group.hits as hit (hit.node)}
-          {@const cat = core.categories[hit.node]}
-          {@const name = names.at(hit.node)}
+          {const cat = $derived(core.categories[hit.node])}
+          {const name = $derived(names.at(hit.node))}
           <li
             class="tag-chip"
             style:--tag={categoryCss(cat)}

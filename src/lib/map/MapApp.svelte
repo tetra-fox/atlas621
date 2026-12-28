@@ -484,7 +484,7 @@
           </span>
         </div>
         {#if benchOpen}
-          {@const log = bench ? bench.lines.join("\n") : "no run yet"}
+          {const log = $derived(bench ? bench.lines.join("\n") : "no run yet")}
           <div
             class="pointer-events-auto absolute right-2 bottom-14 flex h-96 max-h-[calc(100svh-6rem)] w-176 max-w-[calc(100vw-1rem)] flex-col gap-1 rounded-sm bg-page/95 p-2 text-xs text-muted backdrop-blur">
             <div class="flex items-center gap-1">
@@ -511,7 +511,7 @@
                 </button>
               {/if}
               {#if bench?.json}
-                {@const json = bench.json}
+                {const json = $derived(bench.json)}
                 <button type="button" class="btn px-1.5 py-0.5" onclick={() => copy("json", json)}>
                   copy json
                 </button>
