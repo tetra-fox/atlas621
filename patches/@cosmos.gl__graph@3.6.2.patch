@@ -1,0 +1,189 @@
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index 6a614e3a2621fb8034963837b38f0c8e357338f0..6976f2a26eaba3201d3a8962a8185f5a566d8586 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -352,6 +352,14 @@ export declare class Graph implements PositionTextureSource {
+      * for graphs with more points than that; it is kept as is, without a copy.
+      */
+     setLinks(links: Float32Array | Uint32Array): void;
++    /**
++     * Replace `links.length / 2` links starting at `startLink`, leaving the rest of the
++     * link buffer alone. The total link count must not change. Returns false when the
++     * buffers cannot be patched and a full `setLinks` is needed instead.
++     */
++    setLinksRange(links: Float32Array, startLink: number): boolean;
++    /** Same, for link colors: `colors.length / 4` links starting at `startLink`. */
++    setLinkColorsRange(colors: Float32Array, startLink: number): boolean;
+     /**
+      * Sets the colors for the graph links.
+      *
+@@ -424,7 +432,7 @@ export declare class Graph implements PositionTextureSource {
+      * `[true, false, true]` enables arrows on the first and third links.
+      * A length mismatch uses `linkDefaultArrows` for every link.
+      */
+-    setLinkArrows(linkArrows: boolean[]): void;
++    setLinkArrows(linkArrows?: boolean[]): void;
+     /**
+      * Sets where each arrowhead sits. Only links with arrows enabled by `setLinkArrows()` or `linkDefaultArrows` draw one.
+      *
+@@ -459,7 +467,7 @@ export declare class Graph implements PositionTextureSource {
+      * Invalid values fall back to the `linkDefaultStyle` config value.
+      * Dash length and gap are controlled globally via the `linkDashLength` and `linkDashGap` config options.
+      */
+-    setLinkStyles(linkStyles: Float32Array): void;
++    setLinkStyles(linkStyles?: Float32Array): void;
+     /**
+      * Gets the current styles of the graph links.
+      *
+diff --git a/dist/index.js b/dist/index.js
+index 254fec78b4fdee8f369a3595291e8015fd35f89f..42bfcd5fe4761442c87340a8e1332b77bc93117e 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -707,8 +707,38 @@ class mi {
+     }
+     this.inputPointAttractors === void 0 || this.inputPointAttractors.length !== this.pointsNumber * 2 ? this.pointAttractors = void 0 : this.pointAttractors = this.inputPointAttractors, this.inputPointAttractorStrength === void 0 || this.inputPointAttractorStrength.length !== this.pointsNumber ? this.pointAttractorStrength = void 0 : this.pointAttractorStrength = this.inputPointAttractorStrength;
+   }
++  /**
++   * Added downstream: each pass below is a function of one input array, the point or
++   * link count, and config defaults that `setConfigPartial` re-runs the pass for on its
++   * own. The stock update ran every pass on every render, which allocates and walks
++   * per-point and per-link arrays for values that had not changed; a pass now runs only
++   * when its input or its count is a different object than last time. The arrow pass is
++   * left alone, it is cheap and tracks in-place edits with its own pending flag.
++   */
++  _stale(key, value, countChanged) {
++    const stale = countChanged || this[key] !== value;
++    return this[key] = value, stale;
++  }
+   update() {
+-    this.updatePoints(), this.updatePointColor(), this.updatePointSize(), this.updatePointStrokeColor(), this.updatePointStrokeWidth(), this.updatePointShape(), this.updatePointImageIndices(), this.updatePointImageSizes(), this.updatePointRenderOrder(), this.updateLinks(), this.updateLinkColor(), this.updateLinkWidth(), this.updateArrows(), this.updateLinkStyles(), this.updateLinkStrength(), this.updateClusters(), this.updateAttractors(), (this._isLinkGroupingStale || this._linkGroupingPointsNumber !== this.pointsNumber) && (this._groupLinksByPoint(), this._calculateDegrees());
++    this.updatePoints();
++    const np = this.pointsNumber !== this._memoPoints;
++    this._memoPoints = this.pointsNumber;
++    this._stale("_memoPointColors", this.inputPointColors, np) && this.updatePointColor();
++    const sizes = this._stale("_memoPointSizes", this.inputPointSizes, np);
++    sizes && this.updatePointSize();
++    this._stale("_memoPointStrokeColors", this.inputPointStrokeColors, np) && this.updatePointStrokeColor();
++    this._stale("_memoPointStrokeWidths", this.inputPointStrokeWidths, np) && this.updatePointStrokeWidth();
++    this._stale("_memoPointShapes", this.inputPointShapes, np) && this.updatePointShape();
++    this._stale("_memoImageIndices", this.inputPointImageIndices, np) && this.updatePointImageIndices();
++    (this._stale("_memoImageSizes", this.inputPointImageSizes, np) || sizes) && this.updatePointImageSizes();
++    this.updatePointRenderOrder(), this.updateLinks();
++    const nl = this.linksNumber !== this._memoLinks;
++    this._memoLinks = this.linksNumber;
++    this._stale("_memoLinkColors", this.inputLinkColors, nl) && this.updateLinkColor();
++    this._stale("_memoLinkWidths", this.inputLinkWidths, nl) && this.updateLinkWidth();
++    this.updateArrows();
++    this._stale("_memoLinkStyles", this.inputLinkStyles, nl) && this.updateLinkStyles();
++    this.updateLinkStrength(), this.updateClusters(), this.updateAttractors(), (this._isLinkGroupingStale || this._linkGroupingPointsNumber !== this.pointsNumber) && (this._groupLinksByPoint(), this._calculateDegrees());
+   }
+   /**
+    * Returns unique point indices that are neighbors of the given point(s) —
+@@ -1854,6 +1884,17 @@ void main() {
+     return;
+   }
+ 
++  // A link is only as visible as its endpoints, the same rule the absence check above
++  // applies: a point hidden by setting its color alpha to zero should not leave its links
++  // drawn. Collapse off-screen rather than fading, so a hidden link costs no fragments.
++  // A NaN alpha means "use the default color" and is left alone. Added downstream.
++  vec4 endpointAlphaA = texelFetch(pointColorsTexture, pointTexelA, 0);
++  vec4 endpointAlphaB = texelFetch(pointColorsTexture, pointTexelB, 0);
++  if (endpointAlphaA.a <= 0.0 || endpointAlphaB.a <= 0.0) {
++    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
++    return;
++  }
++
+   // Sample the source/target point colors so the fragment shader can build a gradient
+   // along the link. Skipped entirely when the gradient is off — the fragment shader
+   // only reads these varyings inside its own gradient branch, keyed on the same flag.
+@@ -2546,6 +2587,47 @@ class Oi extends V {
+       linkIndices: this.linkIndexBuffer
+     }), this.updateSampledLinksGrid(), this.config.highlightedLinkIndices !== void 0 && this.updateLinkStatus();
+   }
++  /**
++   * Rewrite one contiguous run of links in place. Added downstream: the stock path
++   * rebuilds and reuploads every link on any change, so holding a large static set and
++   * swapping a small tail of it costs the whole buffer. Endpoint texel coords only —
++   * widths, arrows, styles and the link index buffer are untouched, so the run must keep
++   * the same link count. Returns false when the buffers are not in a state to be patched
++   * and the caller should fall back to a full update.
++   */
++  writeLinksRange(start, count) {
++    const { data: t, store: i } = this;
++    if (!this.pointABuffer || this.pointABuffer.destroyed) return !1;
++    if (!this.pointBBuffer || this.pointBBuffer.destroyed) return !1;
++    if (!i.pointsTextureSize || t.links === void 0) return !1;
++    if (start < 0 || count < 0 || start + count > (t.linksNumber ?? 0)) return !1;
++    const n = new Float32Array(count * 2), o = new Float32Array(count * 2);
++    for (let h = 0; h < count; h++) {
++      const d = start + h, u = t.links[d * 2], l = t.links[d * 2 + 1],
++        p = t.isPointIndex(u) && t.isPointIndex(l), c = p ? u : 0, v = p ? l : 0;
++      n[h * 2] = c % i.pointsTextureSize, n[h * 2 + 1] = Math.floor(c / i.pointsTextureSize);
++      o[h * 2] = v % i.pointsTextureSize, o[h * 2 + 1] = Math.floor(v / i.pointsTextureSize);
++    }
++    const y = start * 2 * Float32Array.BYTES_PER_ELEMENT;
++    return this.pointABuffer.write(n, y), this.pointBBuffer.write(o, y),
++      this.isLinkIndexBufferStale = !0, this.discardPendingPick(), !0;
++  }
++  /**
++   * Rewrite one contiguous run of link colors in place. Both ends of the color transition
++   * get the same values, so a patched run does not interpolate out of whatever the slots
++   * held before.
++   */
++  writeLinkColorsRange(start, count) {
++    const { data: t } = this, e = t.linkColors;
++    if (!e || !this.sourceColorBuffer || this.sourceColorBuffer.destroyed) return !1;
++    if (!this.targetColorBuffer || this.targetColorBuffer.destroyed) return !1;
++    if (start < 0 || count < 0 || (start + count) * 4 > e.length) return !1;
++    const n = e.subarray(start * 4, (start + count) * 4),
++      y = start * 4 * Float32Array.BYTES_PER_ELEMENT;
++    return this.sourceColorBuffer.write(n, y), this.targetColorBuffer.write(n, y),
++      this.previousColorData && this.previousColorData.set(n, start * 4),
++      this.isLinkIndexBufferStale = !0, !0;
++  }
+   updateColor() {
+     const { data: e } = this, t = e.linksNumber ?? 0;
+     this.isLinkIndexBufferStale = !0;
+@@ -9363,7 +9445,7 @@ class eo extends V {
+       ...this.sourceColorBuffer && { sourceColor: this.sourceColorBuffer },
+       ...this.targetColorBuffer && { targetColor: this.targetColorBuffer }
+     };
+-    if (this.drawCommand && this.drawCommand.setAttributes(a), this.drawCoreCommand && this.drawCoreCommand.setAttributes(a), this.config.linkColorInterpolateFromEndpoints) {
++    if (this.drawCommand && this.drawCommand.setAttributes(a), this.drawCoreCommand && this.drawCoreCommand.setAttributes(a), !0) {
+       const d = new Float32Array(t * t * 4);
+       d.set(n.subarray(0, Math.min(n.length, d.length))), (!this.pointColorsTexture || this.pointColorsTexture.width !== t || this.pointColorsTexture.height !== t) && (this.pointColorsTexture && !this.pointColorsTexture.destroyed && this.pointColorsTexture.destroy(), this.pointColorsTexture = e.createTexture({
+         width: t,
+@@ -11853,6 +11935,32 @@ class Po {
+     var t;
+     this._isDestroyed || this.ensureDevice(() => this.setLinks(e)) || (this.simulation.setLinks(e), this.isLinksUpdateNeeded = !0, this.isLinkColorUpdateNeeded = !0, this.isLinkWidthUpdateNeeded = !0, e.length !== ((t = this.graph.links) == null ? void 0 : t.length) && (this.isLinkArrowUpdateNeeded = !0), this.isLinkStyleUpdateNeeded = !0);
+   }
++  /**
++   * Replace `links.length / 2` links starting at `startLink`, without touching the rest.
++   * Added downstream. The link count must not change; this is for swapping a reserved run
++   * of a set that is otherwise held across frames. The force-link data is deliberately not
++   * rebuilt, so a simulation reading links will use the pre-patch set until a full
++   * setLinks; that is fine when the patched run only affects what is drawn.
++   */
++  setLinksRange(links, startLink) {
++    if (this._isDestroyed || !this.lines || this.graph.links === void 0) return !1;
++    if ((startLink + links.length / 2) > (this.graph.linksNumber ?? 0)) return !1;
++    return this.graph.links.set(links, startLink * 2),
++      this.graph.inputLinks !== this.graph.links && this.graph.inputLinks &&
++        this.graph.inputLinks.set(links, startLink * 2),
++      this.lines.writeLinksRange(startLink, links.length / 2)
++        ? (this.markPickingBuffersStale(), this.requestRender(), !0)
++        : !1;
++  }
++  /** Same, for link colors: `colors.length / 4` links starting at `startLink`. */
++  setLinkColorsRange(colors, startLink) {
++    if (this._isDestroyed || !this.lines || this.graph.linkColors === void 0) return !1;
++    if ((startLink + colors.length / 4) > (this.graph.linksNumber ?? 0)) return !1;
++    return this.graph.linkColors.set(colors, startLink * 4),
++      this.lines.writeLinkColorsRange(startLink, colors.length / 4)
++        ? (this.requestRender(), !0)
++        : !1;
++  }
+   /**
+    * Sets the colors for the graph links.
+    *

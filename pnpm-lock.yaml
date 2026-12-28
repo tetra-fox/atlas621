@@ -182,15 +182,15 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  '@cosmos.gl/graph@3.4.2': 07cb1b4cadce5eea6c7fb1d3f139bd3e52c36840c79280b7d774151a6c5b740f
+  '@cosmos.gl/graph@3.6.2': df5f22a69957e8b0db0ae4102d0729356112e9b82e80fad70bc66bfc1250f6d0
 
 importers:
 
   .:
     dependencies:
       '@cosmos.gl/graph':
-        specifier: 3.4.2
-        version: 3.4.2(patch_hash=07cb1b4cadce5eea6c7fb1d3f139bd3e52c36840c79280b7d774151a6c5b740f)
+        specifier: 3.6.2
+        version: 3.6.2(patch_hash=df5f22a69957e8b0db0ae4102d0729356112e9b82e80fad70bc66bfc1250f6d0)(@luma.gl/core@9.3.6)(@luma.gl/engine@9.3.6(@luma.gl/core@9.3.6)(@luma.gl/shadertools@9.3.6(@luma.gl/core@9.3.6)))(@luma.gl/shadertools@9.3.6(@luma.gl/core@9.3.6))(@luma.gl/webgl@9.3.6(@luma.gl/core@9.3.6))
       '@fontsource-variable/source-code-pro':
         specifier: ^6.0.1
         version: 6.0.1
@@ -325,9 +325,14 @@ packages:
       vitest:
         optional: true
 
-  '@cosmos.gl/graph@3.4.2':
-    resolution: {integrity: sha512-BNGSpaabPG2KkhyVMVVrcBrHE02+dG/PUH1/WUKrLp4UEw1ETGJ0qI98UOdW3X4fHwqTROu3D44v2exp9NW/fA==}
-    engines: {node: '>=22.0.0', npm: '>=10.0.0'}
+  '@cosmos.gl/graph@3.6.2':
+    resolution: {integrity: sha512-QyXUrbfM/ODfLtGDYGN1o60xnKfjBkak/rCnWHxb4Q8aOjB97zF7z75GJ6bwyE3wkObX8Ojg5M6k9e0fGjkwjg==}
+    engines: {node: '>=22.0.0'}
+    peerDependencies:
+      '@luma.gl/core': ~9.3.0
+      '@luma.gl/engine': ~9.3.0
+      '@luma.gl/shadertools': ~9.3.0
+      '@luma.gl/webgl': ~9.3.0
 
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
@@ -1557,8 +1562,8 @@ packages:
   devtools-protocol@0.0.1182435:
     resolution: {integrity: sha512-EmlkWb62wSbQNE1gRZZsi4KZYRaF5Skpp183LhRU7+sadKR06O1dHCjZmFSEG6Kv7P6S/UYLxcY3NlYwqKM99w==}
 
-  dompurify@3.4.15:
-    resolution: {integrity: sha512-EUBjM+B+lkDE41iE82DDSCfkoPGfXx8IxFxPMjNzm/Uk4xDet77rTN9wqlxlVg71kK7XGuUMv6wUxJUwwv+Xyw==}
+  dompurify@3.5.2:
+    resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
 
   dotenv@16.3.1:
     resolution: {integrity: sha512-IPzF4w4/Rd94bA9imS68tZBaYyBWSCE47V1RGuMrB94iyTOIEwRmVL2x/4An+6mETpLrKJ5hQkB8W4kFAadeIQ==}
@@ -2130,7 +2135,7 @@ snapshots:
     optionalDependencies:
       vitest: 5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))
 
-  '@cosmos.gl/graph@3.4.2(patch_hash=07cb1b4cadce5eea6c7fb1d3f139bd3e52c36840c79280b7d774151a6c5b740f)':
+  '@cosmos.gl/graph@3.6.2(patch_hash=df5f22a69957e8b0db0ae4102d0729356112e9b82e80fad70bc66bfc1250f6d0)(@luma.gl/core@9.3.6)(@luma.gl/engine@9.3.6(@luma.gl/core@9.3.6)(@luma.gl/shadertools@9.3.6(@luma.gl/core@9.3.6)))(@luma.gl/shadertools@9.3.6(@luma.gl/core@9.3.6))(@luma.gl/webgl@9.3.6(@luma.gl/core@9.3.6))':
     dependencies:
       '@luma.gl/core': 9.3.6
       '@luma.gl/engine': 9.3.6(@luma.gl/core@9.3.6)(@luma.gl/shadertools@9.3.6(@luma.gl/core@9.3.6))
@@ -2144,7 +2149,7 @@ snapshots:
       d3-selection: 3.0.0
       d3-transition: 3.0.1(d3-selection@3.0.0)
       d3-zoom: 3.0.0
-      dompurify: 3.4.15
+      dompurify: 3.5.2
       gl-bench: 1.0.42
       gl-matrix: 3.4.4
       random: 4.1.0
@@ -2972,7 +2977,7 @@ snapshots:
 
   devtools-protocol@0.0.1182435: {}
 
-  dompurify@3.4.15:
+  dompurify@3.5.2:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 

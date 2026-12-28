@@ -41,7 +41,7 @@
   },
   "type": "module",
   "dependencies": {
-    "@cosmos.gl/graph": "3.4.2",
+    "@cosmos.gl/graph": "3.6.2",
     "@fontsource-variable/source-code-pro": "^6.0.1",
     "@fontsource/dejavu-sans": "^6.0.0",
     "@leeoniya/ufuzzy": "^1.0.19",

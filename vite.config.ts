@@ -20,9 +20,6 @@ export default defineConfig(({ command }) => ({
     sveltekit({ adapter: adapter({ fallback: "index.html" }) }),
     ...(command === "serve" ? [jsProfiling()] : [])
   ],
-  resolve: {
-    alias: [{ find: /^gl-bench$/, replacement: "gl-bench/dist/gl-bench.module.js" }]
-  },
   build: {
     target: "es2025",
     rolldownOptions: {
