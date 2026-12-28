@@ -1,5 +1,5 @@
-import { resolveQuery, type Resolved } from "$lib/data/query";
-import type { Term } from "$lib/data/vectors";
+import { resolveQuery, type Resolved } from "#lib/data/query.ts";
+import type { Term } from "#lib/data/vectors.ts";
 
 export class Slot {
   text = $state("");

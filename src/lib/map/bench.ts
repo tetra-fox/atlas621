@@ -1,6 +1,7 @@
-import { glRenderer, watchFrames } from "$lib/core/frames";
-import type { Names } from "$lib/core/strings";
 import type { Graph } from "@cosmos.gl/graph";
+
+import { glRenderer, watchFrames } from "#lib/core/frames.ts";
+import type { Names } from "#lib/core/strings.ts";
 
 import type { MapState } from "./state.svelte";
 

@@ -1,5 +1,12 @@
 <script lang="ts">
-  import type { Names } from "$lib/core/strings";
+  import ChevronRight from "@lucide/svelte/icons/chevron-right";
+  import ExternalLink from "@lucide/svelte/icons/external-link";
+  import X from "@lucide/svelte/icons/x";
+  import NumberFlow from "@number-flow/svelte";
+  import { Collapsible } from "bits-ui";
+  import { tick } from "svelte";
+
+  import type { Names } from "#lib/core/strings.ts";
   import {
     loadNodeText,
     type Communities,
@@ -7,17 +14,11 @@
     type NodeText,
     type SearchEntry,
     type Years
-  } from "$lib/data/dataset";
-  import { WEIGHT_MAX } from "$lib/data/manifest";
-  import { findPath } from "$lib/data/paths";
-  import { compactCount, formatCount } from "$lib/data/search";
-  import { CATEGORY_NAMES, categoryCss, categoryHoverCss } from "$lib/render/palette";
-  import ChevronRight from "@lucide/svelte/icons/chevron-right";
-  import ExternalLink from "@lucide/svelte/icons/external-link";
-  import X from "@lucide/svelte/icons/x";
-  import NumberFlow from "@number-flow/svelte";
-  import { Collapsible } from "bits-ui";
-  import { tick } from "svelte";
+  } from "#lib/data/dataset.ts";
+  import { WEIGHT_MAX } from "#lib/data/manifest.ts";
+  import { findPath } from "#lib/data/paths.ts";
+  import { compactCount, formatCount } from "#lib/data/search.ts";
+  import { CATEGORY_NAMES, categoryCss, categoryHoverCss } from "#lib/render/palette.ts";
 
   import { yearRow } from "./graphdata";
   import SearchBox from "./SearchBox.svelte";

@@ -22,6 +22,7 @@
   "devDependencies": {
     "@sveltejs/adapter-static": "^4.0.2",
     "@sveltejs/kit": "3.7.0",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
     "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@tailwindcss/vite": "4.3.5",
     "@types/d3-zoom": "^3.0.9",
@@ -48,5 +49,8 @@
     "@number-flow/svelte": "^0.4.2",
     "apache-arrow": "^21.2.0",
     "bits-ui": "^2.24.3"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
   }
 }

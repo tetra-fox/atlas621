@@ -1,6 +1,7 @@
-import type { TagPath } from "$lib/data/paths";
-import { CATEGORY_COUNT } from "$lib/render/palette";
 import { createContext } from "svelte";
+
+import type { TagPath } from "#lib/data/paths.ts";
+import { CATEGORY_COUNT } from "#lib/render/palette.ts";
 
 import { FULL_DENSITY } from "./linkselect";
 

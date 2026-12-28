@@ -1,5 +1,5 @@
-import { eachHexCell, HEX_ACROSS, hexCenter, hexCorners } from "$lib/core/hex";
-import type { TerritoryLevel } from "$lib/data/dataset";
+import { eachHexCell, HEX_ACROSS, hexCenter, hexCorners } from "#lib/core/hex.ts";
+import type { TerritoryLevel } from "#lib/data/dataset.ts";
 
 import { communityColor } from "./palette";
 

@@ -1,5 +1,5 @@
-import type { Years } from "$lib/data/dataset";
-import { CATEGORY_COLORS, radiusFor, yearColor } from "$lib/render/palette";
+import type { Years } from "#lib/data/dataset.ts";
+import { CATEGORY_COLORS, radiusFor, yearColor } from "#lib/render/palette.ts";
 
 import type { ColorMode } from "./state.svelte";
 

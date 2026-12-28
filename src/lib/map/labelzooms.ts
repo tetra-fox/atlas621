@@ -1,6 +1,6 @@
-import type { LabelZooms } from "$lib/core/declutter";
-import type { Names } from "$lib/core/strings";
-import type { Core } from "$lib/data/dataset";
+import type { LabelZooms } from "#lib/core/declutter.ts";
+import type { Names } from "#lib/core/strings.ts";
+import type { Core } from "#lib/data/dataset.ts";
 
 import LabelsWorker from "./labels.worker?worker";
 import type { LabelsRequest, LabelsResponse } from "./labels.worker";

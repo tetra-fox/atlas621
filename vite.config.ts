@@ -1,3 +1,4 @@
+import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
 import type { Plugin } from "vite";
@@ -14,7 +15,11 @@ const jsProfiling = (): Plugin => ({
 });
 
 export default defineConfig(({ command }) => ({
-  plugins: [tailwindcss(), sveltekit(), ...(command === "serve" ? [jsProfiling()] : [])],
+  plugins: [
+    tailwindcss(),
+    sveltekit({ adapter: adapter({ fallback: "index.html" }) }),
+    ...(command === "serve" ? [jsProfiling()] : [])
+  ],
   resolve: {
     alias: [{ find: /^gl-bench$/, replacement: "gl-bench/dist/gl-bench.module.js" }]
   },

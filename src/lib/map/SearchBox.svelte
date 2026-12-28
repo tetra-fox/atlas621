@@ -1,11 +1,12 @@
 <script lang="ts">
-  import type { Names } from "$lib/core/strings";
-  import type { Core, SearchEntry } from "$lib/data/dataset";
-  import { formatCount, search, topByCount, type SearchResult } from "$lib/data/search";
-  import { CATEGORY_NAMES, categoryCss } from "$lib/render/palette";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import Search from "@lucide/svelte/icons/search";
   import { Combobox } from "bits-ui";
+
+  import type { Names } from "#lib/core/strings.ts";
+  import type { Core, SearchEntry } from "#lib/data/dataset.ts";
+  import { formatCount, search, topByCount, type SearchResult } from "#lib/data/search.ts";
+  import { CATEGORY_NAMES, categoryCss } from "#lib/render/palette.ts";
 
   type Props = { core: Core | null; names: Names | null; onpick: (entry: SearchEntry) => void };
   let { core, names, onpick }: Props = $props();

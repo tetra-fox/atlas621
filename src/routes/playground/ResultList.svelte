@@ -1,12 +1,13 @@
 <script lang="ts">
-  import type { Names } from "$lib/core/strings";
-  import type { Communities, Core } from "$lib/data/dataset";
-  import { formatCount } from "$lib/data/search";
-  import type { Hit } from "$lib/data/vectors";
-  import { categoryCss, categoryHoverCss } from "$lib/render/palette";
-  import { tagPath } from "$lib/tagpath";
   import Minus from "@lucide/svelte/icons/minus";
   import Plus from "@lucide/svelte/icons/plus";
+
+  import type { Names } from "#lib/core/strings.ts";
+  import type { Communities, Core } from "#lib/data/dataset.ts";
+  import { formatCount } from "#lib/data/search.ts";
+  import type { Hit } from "#lib/data/vectors.ts";
+  import { categoryCss, categoryHoverCss } from "#lib/render/palette.ts";
+  import { tagPath } from "#lib/tagpath.ts";
 
   type Props = {
     hits: Hit[];

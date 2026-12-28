@@ -1,5 +1,6 @@
-import type { Names } from "$lib/core/strings";
 import uFuzzy from "@leeoniya/ufuzzy";
+
+import type { Names } from "#lib/core/strings.ts";
 
 import { loadSearchShard, shardKey, type SearchEntry } from "./dataset";
 

@@ -1,4 +1,4 @@
-import { readTable, values } from "$lib/core/table";
+import { readTable, values } from "#lib/core/table.ts";
 
 import { fetchGz } from "./fetch";
 import type { Manifest } from "./manifest";

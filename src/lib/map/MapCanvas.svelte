@@ -9,12 +9,16 @@
 </script>
 
 <script lang="ts">
-  import { dev } from "$app/environment";
-  import { cssToken } from "$lib/core/css";
-  import type { LabelZooms } from "$lib/core/declutter";
-  import type { Names } from "$lib/core/strings";
-  import type { Communities, Core, Territories, Years } from "$lib/data/dataset";
-  import { beginStep, endStep, paint } from "$lib/data/progress";
+  import { dev } from "$app/env";
+  import { Graph } from "@cosmos.gl/graph";
+  import { untrack } from "svelte";
+  import type { Attachment } from "svelte/attachments";
+
+  import { cssToken } from "#lib/core/css.ts";
+  import type { LabelZooms } from "#lib/core/declutter.ts";
+  import type { Names } from "#lib/core/strings.ts";
+  import type { Communities, Core, Territories, Years } from "#lib/data/dataset.ts";
+  import { beginStep, endStep, paint } from "#lib/data/progress.ts";
   import {
     buildLabelIndex,
     cameraAffine,
@@ -23,12 +27,9 @@
     pixelsPerUnit,
     prepareTerritories,
     type LabelHit
-  } from "$lib/render/overlay";
-  import { sizeScaleFor } from "$lib/render/palette";
-  import { createTerritoryGl, type TerritoryGl } from "$lib/render/territories.gl";
-  import { Graph } from "@cosmos.gl/graph";
-  import { untrack } from "svelte";
-  import type { Attachment } from "svelte/attachments";
+  } from "#lib/render/overlay.ts";
+  import { sizeScaleFor } from "#lib/render/palette.ts";
+  import { createTerritoryGl, type TerritoryGl } from "#lib/render/territories.gl.ts";
 
   import { mark, runBench, type BenchEvent, type BenchMode } from "./bench";
   import { countsWithin, lastDayOfYear, pointColors, visibleSizes } from "./graphdata";

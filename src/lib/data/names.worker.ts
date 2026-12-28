@@ -1,5 +1,5 @@
-import { buildTable } from "$lib/core/strings";
-import { readTable, strings } from "$lib/core/table";
+import { buildTable } from "#lib/core/strings.ts";
+import { readTable, strings } from "#lib/core/table.ts";
 
 export type NamesRequest = { count: number; buffer: ArrayBuffer };
 export type NamesResponse = { buffer: ArrayBuffer; table: Uint32Array };

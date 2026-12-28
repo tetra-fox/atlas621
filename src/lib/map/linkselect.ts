@@ -1,6 +1,6 @@
-import type { Implication } from "$lib/data/dataset";
-import { WEIGHT_MAX } from "$lib/data/manifest";
-import type { AdjacencyShard, EdgeRun } from "$lib/data/tiles";
+import type { Implication } from "#lib/data/dataset.ts";
+import { WEIGHT_MAX } from "#lib/data/manifest.ts";
+import type { AdjacencyShard, EdgeRun } from "#lib/data/tiles.ts";
 
 export type SpaceView = { minX: number; minY: number; maxX: number; maxY: number };
 

@@ -1,7 +1,7 @@
 <script module lang="ts">
-  import { cssToken } from "$lib/core/css";
-  import type { LabelZooms } from "$lib/core/declutter";
-  import type { Names } from "$lib/core/strings";
+  import { cssToken } from "#lib/core/css.ts";
+  import type { LabelZooms } from "#lib/core/declutter.ts";
+  import type { Names } from "#lib/core/strings.ts";
   import {
     loadBase,
     loadCommunities,
@@ -17,8 +17,8 @@
     type SearchEntry,
     type Territories,
     type Years
-  } from "$lib/data/dataset";
-  import type { Manifest } from "$lib/data/manifest";
+  } from "#lib/data/dataset.ts";
+  import type { Manifest } from "#lib/data/manifest.ts";
   import {
     beginStep,
     paint,
@@ -26,7 +26,7 @@
     STEPS,
     watchProgress,
     type Progress
-  } from "$lib/data/progress";
+  } from "#lib/data/progress.ts";
 
   import { mark } from "./bench";
   import { loadLabelZooms } from "./labelzooms";
@@ -100,19 +100,20 @@
 </script>
 
 <script lang="ts">
-  import { dev } from "$app/environment";
-  import { goto, replaceState } from "$app/navigation";
+  import { dev } from "$app/env";
+  import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { glRenderer, startFpsMeter, startHitchWatch, type Hitch } from "$lib/core/frames";
-  import { tagPath } from "$lib/tagpath";
-  import Nav from "$lib/ui/Nav.svelte";
   import Settings from "@lucide/svelte/icons/settings";
   import X from "@lucide/svelte/icons/x";
   import NumberFlow, { NumberFlowGroup } from "@number-flow/svelte";
   import { Collapsible } from "bits-ui";
   import { untrack } from "svelte";
   import type { Attachment } from "svelte/attachments";
+
+  import { glRenderer, startFpsMeter, startHitchWatch, type Hitch } from "#lib/core/frames.ts";
+  import { tagPath } from "#lib/tagpath.ts";
+  import Nav from "#lib/ui/Nav.svelte";
 
   import { workDuring, type BenchMode, type Mark, type StepReport } from "./bench";
   import Controls from "./Controls.svelte";
@@ -360,7 +361,7 @@
     if (!names) return;
     const want = pathFor(sel);
     if (page.url.pathname !== want) {
-      goto(want + page.url.search, { replaceState: true, keepFocus: true, noScroll: true });
+      goto(want + page.url.search, { replace: true, reset: false });
     }
   });
 
@@ -394,7 +395,7 @@
     const next = `${v.x.toFixed(1)},${v.y.toFixed(1)},${v.zoom.toFixed(3)}`;
     if (params.get("v") === next) return;
     params.set("v", next);
-    replaceState(`${pathFor(ui.selected)}?${params}`, {});
+    goto(`${pathFor(ui.selected)}?${params}`, { shallow: true, replace: true });
   };
 </script>
 

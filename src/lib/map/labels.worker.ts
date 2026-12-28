@@ -1,4 +1,4 @@
-import { labelZooms, type LabelZooms } from "$lib/core/declutter";
+import { labelZooms, type LabelZooms } from "#lib/core/declutter.ts";
 import {
   LABEL_GAP_X,
   LABEL_GAP_Y,
@@ -6,8 +6,8 @@ import {
   LABEL_SIZES,
   labelBoxHeight,
   labelFontSize
-} from "$lib/render/labels";
-import { radiusFor } from "$lib/render/palette";
+} from "#lib/render/labels.ts";
+import { radiusFor } from "#lib/render/palette.ts";
 
 export type LabelsRequest = {
   positions: Float32Array;

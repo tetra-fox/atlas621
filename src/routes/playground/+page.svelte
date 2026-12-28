@@ -1,8 +1,11 @@
 <script lang="ts">
-  import { replaceState } from "$app/navigation";
+  import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import type { Names } from "$lib/core/strings";
+  import Dices from "@lucide/svelte/icons/dices";
+  import ExternalLink from "@lucide/svelte/icons/external-link";
+
+  import type { Names } from "#lib/core/strings.ts";
   import {
     loadCommunities,
     loadCore,
@@ -11,8 +14,8 @@
     loadU16,
     type Communities,
     type Core
-  } from "$lib/data/dataset";
-  import { formatCount } from "$lib/data/search";
+  } from "#lib/data/dataset.ts";
+  import { formatCount } from "#lib/data/search.ts";
   import {
     blend,
     combine,
@@ -21,12 +24,10 @@
     nearest,
     type Hit,
     type Vectors
-  } from "$lib/data/vectors";
-  import { CATEGORY_GENERAL, categoryCss, categoryHoverCss } from "$lib/render/palette";
-  import { tagPath } from "$lib/tagpath";
-  import Nav from "$lib/ui/Nav.svelte";
-  import Dices from "@lucide/svelte/icons/dices";
-  import ExternalLink from "@lucide/svelte/icons/external-link";
+  } from "#lib/data/vectors.ts";
+  import { CATEGORY_GENERAL, categoryCss, categoryHoverCss } from "#lib/render/palette.ts";
+  import { tagPath } from "#lib/tagpath.ts";
+  import Nav from "#lib/ui/Nav.svelte";
 
   import MapInset from "./MapInset.svelte";
   import ResultList from "./ResultList.svelte";
@@ -96,7 +97,8 @@
       if (text && slots.includes(slot)) next.set(key, text);
     }
     const search = next.size ? `?${next}` : "";
-    if (search !== location.search) replaceState(resolve("/playground") + search, {});
+    if (search !== location.search)
+      goto(resolve("/playground") + search, { shallow: true, replace: true });
   });
 
   const pickTags = (n: Names, core: Core, count: number): string[] => {

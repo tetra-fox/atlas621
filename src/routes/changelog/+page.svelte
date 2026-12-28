@@ -1,16 +1,17 @@
 <script lang="ts">
-  import { replaceState } from "$app/navigation";
+  import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { loadChangelog, type ChangelogEntry } from "$lib/data/dataset";
-  import { tagPath } from "$lib/tagpath";
-  import Nav from "$lib/ui/Nav.svelte";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import ChevronDown from "@lucide/svelte/icons/chevron-down";
   import ChevronLeft from "@lucide/svelte/icons/chevron-left";
   import ChevronRight from "@lucide/svelte/icons/chevron-right";
   import { Select } from "bits-ui";
   import { SvelteSet } from "svelte/reactivity";
+
+  import { loadChangelog, type ChangelogEntry } from "#lib/data/dataset.ts";
+  import { tagPath } from "#lib/tagpath.ts";
+  import Nav from "#lib/ui/Nav.svelte";
 
   const initial = page.url.searchParams;
   const PAGE_SIZES = [25, 50, 100, 250];
@@ -56,7 +57,8 @@
     if (current > 0) next.set("page", String(current + 1));
     if (perPage !== DEFAULT_PER_PAGE) next.set("per", String(perPage));
     const search = next.size ? `?${next}` : "";
-    if (search !== location.search) replaceState(resolve("/changelog") + search, {});
+    if (search !== location.search)
+      goto(resolve("/changelog") + search, { shallow: true, replace: true });
   });
 
   const expanded = new SvelteSet<number>();

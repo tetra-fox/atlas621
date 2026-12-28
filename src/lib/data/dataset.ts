@@ -1,5 +1,5 @@
-import { Names } from "$lib/core/strings";
-import { readTable, runs, strings, values } from "$lib/core/table";
+import { Names } from "#lib/core/strings.ts";
+import { readTable, runs, strings, values } from "#lib/core/table.ts";
 
 import { fetchColumn, fetchGz, fetchJson, setDataVersion } from "./fetch";
 import type {

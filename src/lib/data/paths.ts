@@ -1,4 +1,4 @@
-import { readTable, runs, values } from "$lib/core/table";
+import { readTable, runs, values } from "#lib/core/table.ts";
 
 import { loadNodeText } from "./dataset";
 import { fetchGz } from "./fetch";

@@ -1,10 +1,11 @@
-import { atlasFor, measure, sprite } from "$lib/core/atlas";
-import { cssToken } from "$lib/core/css";
-import { zoomBucket, type LabelZooms } from "$lib/core/declutter";
-import { eachHexCell, hexCenter, hexHalfHeight } from "$lib/core/hex";
-import type { Names } from "$lib/core/strings";
-import type { Communities, Territory, TerritoryLevel as TerritoryData } from "$lib/data/dataset";
 import type { Graph } from "@cosmos.gl/graph";
+
+import { atlasFor, measure, sprite } from "#lib/core/atlas.ts";
+import { cssToken } from "#lib/core/css.ts";
+import { zoomBucket, type LabelZooms } from "#lib/core/declutter.ts";
+import { eachHexCell, hexCenter, hexHalfHeight } from "#lib/core/hex.ts";
+import type { Names } from "#lib/core/strings.ts";
+import type { Communities, Territory, TerritoryLevel as TerritoryData } from "#lib/data/dataset.ts";
 
 import { LABEL_HALF_MAX, LABEL_LEFT, LABEL_PAD, labelFontSize } from "./labels";
 import { CATEGORY_COLORS, communityColor, sizeScaleFor } from "./palette";

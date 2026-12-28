@@ -1,4 +1,4 @@
-import { readTable, runs, values } from "$lib/core/table";
+import { readTable, runs, values } from "#lib/core/table.ts";
 
 import { fetchGz } from "./fetch";
 

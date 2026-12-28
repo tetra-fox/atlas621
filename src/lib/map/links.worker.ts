@@ -1,6 +1,11 @@
-import { setDataVersion } from "$lib/data/fetch";
-import { setWeightMax } from "$lib/data/manifest";
-import { loadAdjacencyShard, loadTile, type AdjacencyShard, type EdgeRun } from "$lib/data/tiles";
+import { setDataVersion } from "#lib/data/fetch.ts";
+import { setWeightMax } from "#lib/data/manifest.ts";
+import {
+  loadAdjacencyShard,
+  loadTile,
+  type AdjacencyShard,
+  type EdgeRun
+} from "#lib/data/tiles.ts";
 
 import {
   baseMembership,

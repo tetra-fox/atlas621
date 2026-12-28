@@ -1,9 +1,10 @@
 <script lang="ts">
-  import { CATEGORY_NAMES, categoryCss, categoryHoverCss } from "$lib/render/palette";
   import Pause from "@lucide/svelte/icons/pause";
   import Play from "@lucide/svelte/icons/play";
   import { RadioGroup, Slider, Switch, Toggle } from "bits-ui";
   import type { Attachment } from "svelte/attachments";
+
+  import { CATEGORY_NAMES, categoryCss, categoryHoverCss } from "#lib/render/palette.ts";
 
   import { MAX_DENSITY } from "./linkselect";
   import { getMapState } from "./state.svelte";

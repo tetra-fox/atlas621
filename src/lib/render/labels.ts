@@ -1,4 +1,4 @@
-import { boxHeight } from "$lib/core/atlas";
+import { boxHeight } from "#lib/core/atlas.ts";
 
 export const LABEL_PAD = 4;
 export const LABEL_GAP_X = 24;

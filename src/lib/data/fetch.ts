@@ -1,4 +1,4 @@
-import { readTable, values } from "$lib/core/table";
+import { readTable, values } from "#lib/core/table.ts";
 
 import type { Manifest } from "./manifest";
 import { begin, counted, finish, type Bytes } from "./progress";
