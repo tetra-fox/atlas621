@@ -14,7 +14,7 @@ arrow = { version = "60.0.0", default-features = false, features = ["ipc"] }
 clap = { version = "4.6.7", features = ["derive"], optional = true }
 geo = "0.33.1"
 leiden-rs = { version = "0.8.1", default-features = false, features = ["rayon"] }
-nalgebra = { version = "0.34", default-features = false, features = ["std"] }
+nalgebra = { version = "0.35", default-features = false, features = ["std"] }
 polylabel = "3.3.0"
 rand = "0.10.2"
 rayon = "1.12.0"
