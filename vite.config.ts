@@ -24,9 +24,11 @@ export default defineConfig(({ command }) => ({
     alias: [{ find: /^gl-bench$/, replacement: "gl-bench/dist/gl-bench.module.js" }]
   },
   build: {
-    target: "es2025"
+    target: "es2025",
+    rolldownOptions: {
+      output: { minify: { compress: { dropConsole: true, dropDebugger: true } } }
+    }
   },
-  ...(command === "build" ? { esbuild: { drop: ["console", "debugger"] } } : {}),
   test: {
     // unit tests sit next to what they cover; anything needing a real canvas or layout is not
     // covered here, node has neither
