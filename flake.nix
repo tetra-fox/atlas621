@@ -1,10 +1,10 @@
 {
   description = "atlas621, a t-SNE map of e621's tags";
 
-  inputs.ci.url = "github:tetra-fox/ci";
+  inputs.devkit.url = "github:tetra-fox/devkit";
 
-  outputs = {ci, ...}: {
-    devShells = ci.lib.eachSystem ci.lib.systems (pkgs: let
+  outputs = {devkit, ...}: {
+    devShells = devkit.lib.eachSystem devkit.lib.systems (pkgs: let
       web = with pkgs; [
         nodejs_26
         pnpm
@@ -14,7 +14,7 @@
         packages =
           web
           ++ [
-            (ci.lib.toolchain pkgs ./rust-toolchain.toml)
+            (devkit.lib.toolchain pkgs ./rust-toolchain.toml)
             pkgs.just
             pkgs.git
           ];
@@ -24,6 +24,6 @@
       web = pkgs.mkShellNoCC {packages = web;};
     });
 
-    formatter = ci.formatter;
+    formatter = devkit.formatter;
   };
 }

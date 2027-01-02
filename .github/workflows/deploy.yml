@@ -36,7 +36,7 @@ jobs:
           run: ${{ inputs.dataset-run }}
           required: "true"
 
-      - uses: tetra-fox/ci/setup-nix@main
+      - uses: tetra-fox/devkit/setup-nix@main
       - run: nix develop .#web -c pnpm install --frozen-lockfile
       - run: nix develop .#web -c pnpm build
       - run: nix develop .#web -c pnpm run check:dataset

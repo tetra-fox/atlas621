@@ -6,7 +6,7 @@ permissions: {}
 
 jobs:
   auto-merge:
-    uses: tetra-fox/ci/.github/workflows/dependabot-merge.yml@main
+    uses: tetra-fox/devkit/.github/workflows/dependabot-merge.yml@main
     permissions:
       contents: write
       pull-requests: write

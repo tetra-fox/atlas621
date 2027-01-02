@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   ci:
-    uses: tetra-fox/ci/.github/workflows/check.yml@main
+    uses: tetra-fox/devkit/.github/workflows/check.yml@main
     with:
       cargo-workspaces: pipeline -> target
       pnpm: true
