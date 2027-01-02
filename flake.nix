@@ -5,10 +5,7 @@
 
   outputs = {devkit, ...}: {
     devShells = devkit.lib.eachSystem devkit.lib.systems (pkgs: let
-      web = with pkgs; [
-        nodejs_26
-        pnpm
-      ];
+      web = devkit.lib.web pkgs;
     in {
       default = pkgs.mkShell {
         packages =
