@@ -4,16 +4,24 @@
   inputs.ci.url = "github:tetra-fox/ci";
 
   outputs = {ci, ...}: {
-    devShells = ci.lib.eachSystem ci.lib.systems (pkgs: {
+    devShells = ci.lib.eachSystem ci.lib.systems (pkgs: let
+      web = with pkgs; [
+        nodejs_26
+        pnpm
+      ];
+    in {
       default = pkgs.mkShell {
-        packages = with pkgs; [
-          (ci.lib.toolchain pkgs ./rust-toolchain.toml)
-          nodejs_26
-          pnpm
-          just
-          git
-        ];
+        packages =
+          web
+          ++ [
+            (ci.lib.toolchain pkgs ./rust-toolchain.toml)
+            pkgs.just
+            pkgs.git
+          ];
       };
+
+      # what a deploy builds the site with, without the rust toolchain
+      web = pkgs.mkShellNoCC {packages = web;};
     });
 
     formatter = ci.formatter;

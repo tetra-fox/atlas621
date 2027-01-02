@@ -18,9 +18,12 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: tetra-fox/ci/setup-nix@main
+      # rust-cache keys on the runner's own rustc, so the pinned toolchain goes in the key
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: pipeline
+          key: ${{ hashFiles('rust-toolchain.toml') }}
 
       - name: take the last dataset as the layout seed
         id: previous
@@ -28,7 +31,7 @@ jobs:
         with:
           path: previous
 
-      - run: cargo build --release --manifest-path pipeline/Cargo.toml
+      - run: nix develop -c cargo build --release --manifest-path pipeline/Cargo.toml
 
       - name: run the pipeline
         run: |
