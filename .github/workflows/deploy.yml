@@ -36,12 +36,7 @@ jobs:
           run: ${{ inputs.dataset-run }}
           required: "true"
 
-      - uses: tetra-fox/devkit/setup-nix@main
-      - run: nix develop .#web -c pnpm install --frozen-lockfile
-      - run: nix develop .#web -c pnpm build
-      - run: nix develop .#web -c pnpm run check:dataset
-
-      - run: nix develop .#web -c pnpm exec wrangler deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - uses: tetra-fox/devkit/worker-deploy@main
+        with:
+          api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          shell: web

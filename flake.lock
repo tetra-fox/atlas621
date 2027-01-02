@@ -6,11 +6,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798872918,
-        "narHash": "sha256-bynHWzUvCOrBo3t4FVcSrH3yEtL/ZYQqYDJwLuBHFmE=",
+        "lastModified": 1798874470,
+        "narHash": "sha256-/5/E9xDoxrxFzrgPn1jjCADYZ5gClEHFm5RpzNumtNE=",
         "owner": "tetra-fox",
         "repo": "devkit",
-        "rev": "47909c72bbffc1508027a01b902f42e40f3cf17f",
+        "rev": "992b2231f242fc20007b3aa71c0bba8696b7f45c",
         "type": "github"
       },
       "original": {

@@ -12,7 +12,6 @@
           web
           ++ [
             (devkit.lib.toolchain pkgs ./rust-toolchain.toml)
-            pkgs.just
             pkgs.git
           ];
       };

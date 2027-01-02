@@ -20,3 +20,7 @@ install:
 
 # the gate for every push; ci.yml runs it
 ci: lint test
+
+# builds the site and puts it live. the deploy job runs it on a push to main
+deploy: install
+    pnpm run deploy
